@@ -1,5 +1,3 @@
-# Level of detail
-
 Far things drawn with fewer triangles, switched where the difference is under a pixel. You do nothing: it is automatic.
 
 ## Automatic (every mesh)

@@ -1,5 +1,3 @@
-# Physics
-
 Bullet 3 under the hood. Fixed step 60 Hz, gravity -9.81. Runs inside `scene->OnUpdate(dt)` when the scene was made with `EnablePhysics = true` (default).
 
 ## Falling box on a floor

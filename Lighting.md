@@ -1,5 +1,3 @@
-# Lighting
-
 Units: intensity is relative to the sun (sun at 1 = lamp of 1 seen at 1 m). Colors linear.
 
 ## Sun

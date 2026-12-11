@@ -1,5 +1,3 @@
-# Environment variables
-
 Read once at start. Unset = default. In PowerShell: `$env:SE_GFX = "gl"` to set, `Remove-Item env:SE_GFX` to clear.
 
 ## Graphics

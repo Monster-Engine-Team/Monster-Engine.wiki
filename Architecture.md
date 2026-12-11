@@ -1,5 +1,3 @@
-# Architecture
-
 ## Folders
 
 | Folder | What |

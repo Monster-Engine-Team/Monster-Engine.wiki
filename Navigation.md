@@ -1,5 +1,3 @@
-# Navigation
-
 Grid pathfinding: A* on a grid of walkable cells, baked from the physics world. Paths are computed off the main thread.
 
 ## Set up

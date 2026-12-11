@@ -1,5 +1,3 @@
-# Tools
-
 All build with the engine (`cmake --build build --config RelWithDebInfo --target <name>`). Run from `build\tools\<name>` so the copied `assets/` folder is found.
 
 | Target | What it edits | Files |

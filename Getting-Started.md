@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Need
 
 - Windows 10/11, Visual Studio 2022 (C++ workload), CMake 3.16+.

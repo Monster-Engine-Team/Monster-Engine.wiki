@@ -1,5 +1,3 @@
-# Materials
-
 Physically based shading (metal/roughness, Filament-style BRDF). A surface gets its look one of three ways.
 
 ## 1. Plain primitive: color only

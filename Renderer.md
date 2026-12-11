@@ -1,5 +1,3 @@
-# Renderer
-
 Deferred PBR renderer: `se::SceneRenderer`. One per app.
 
 ```cpp

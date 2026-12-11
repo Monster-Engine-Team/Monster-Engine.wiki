@@ -1,5 +1,3 @@
-# Input
-
 `se::InputManager::Get()`: keyboard, mouse, gamepad. Updated by the app once per frame, before layers.
 
 ## Raw keys and mouse

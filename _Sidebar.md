@@ -2,31 +2,31 @@
 
 - [Getting Started](Getting-Started)
 - [Architecture](Architecture)
-- [Environment Variables](Environment-Variables)
+- [Environment variables](Environment-Variables)
 - [Tools](Tools)
 
 **Core**
 
-- [Application](Application)
+- [Application and layers](Application)
 - [Console](Console)
 - [Events](Events)
 - [Input](Input)
 
 **ECS**
 
-- [Components](Components)
-- [Scene](Scene)
+- [Built-in components](Components)
+- [Scene and entities](Scene)
 
 **Renderer**
 
-- [Backends](Backends)
-- [Cluster Geometry](Cluster-Geometry)
-- [Level Of Detail](Level-Of-Detail)
+- [Graphics backends](Backends)
+- [Cluster geometry](Cluster-Geometry)
+- [Level of detail](Level-Of-Detail)
 - [Lighting](Lighting)
 - [Materials](Materials)
-- [Post Process](Post-Process)
+- [Post-process](Post-Process)
 - [Renderer](Renderer)
-- [Sky](Sky)
+- [Sky, clouds and air](Sky)
 
 **Systems**
 

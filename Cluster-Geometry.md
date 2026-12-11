@@ -1,5 +1,3 @@
-# Cluster geometry
-
 Per-piece level of detail. A mesh is cut into small clusters (up to 128 triangles). Each frame the GPU picks, cluster by cluster, the coarsest version whose error is under a pixel. Near parts of a mesh draw fine, far parts coarse, in one mesh, with no seams.
 
 Same idea as the virtualized geometry Epic presented publicly for Nanite (SIGGRAPH 2021). Our code is our own.

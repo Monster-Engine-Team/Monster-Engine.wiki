@@ -1,5 +1,3 @@
-# UI
-
 Three ways to put things on screen:
 
 | Want | Use |

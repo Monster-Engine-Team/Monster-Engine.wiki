@@ -1,5 +1,3 @@
-# Animation
-
 Skinned meshes, clips, blending, IK. Files: FBX, glTF and others through assimp.
 
 ## Play a clip

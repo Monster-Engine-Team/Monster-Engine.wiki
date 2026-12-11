@@ -1,5 +1,3 @@
-# AI
-
 An NPC = `Character` (body) + `AIController` (brain). The brain runs a state tree: states with enter/tick/exit, and transitions with conditions.
 
 ## Guard that patrols and chases

@@ -1,5 +1,3 @@
-# Console
-
 In-game developer console. Toggle with the backtick key (`` ` ``). `SE_CONSOLE_OPEN=1` opens it at start.
 While open, game layers get no input.
 

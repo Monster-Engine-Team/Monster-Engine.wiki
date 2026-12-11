@@ -1,5 +1,3 @@
-# Post-process
-
 After the scene is lit, a chain of full-screen passes runs on the HDR picture:
 
 ```

@@ -1,5 +1,3 @@
-# Resources
-
 Loaders cache by path: load the same file twice, get the same object. Paths are relative to the working directory (the app copies `assets/` next to the exe).
 
 ## Static model

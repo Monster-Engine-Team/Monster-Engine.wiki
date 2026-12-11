@@ -1,5 +1,3 @@
-# Events
-
 `se::EventBus`: typed publish/subscribe. Any struct is an event.
 Events are queued and delivered on the next `dispatch()`, which the app runs once per frame before layers update.
 

@@ -1,5 +1,3 @@
-# Audio
-
 3D sound on OpenAL Soft: positions, Doppler, distance falloff, filters, reverb, HRTF on headphones.
 
 ## Start it
