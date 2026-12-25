@@ -1,5 +1,14 @@
 # Sky, clouds and air
 
+For a scene, add a `SkyComponent` to an entity: a clear sky with the scene's directional light as its sun, that also lights the scene.
+
+```cpp
+Entity sky = scene->CreateEntity("Sky");
+sky.AddComponent<SkyComponent>().Haze = 0.05f;   // 0.02 very clear, 0.2 hazy
+```
+
+The rest of this page is what it is made of, for a sky set by hand. Do not mix the two: the component sets the renderer every frame.
+
 Three post passes draw the outdoors, in this order: atmosphere, volumetric air, clouds. All off by default.
 
 ## Physical sky
@@ -31,6 +40,21 @@ se::AtmosphereModel model(air, 4);                                    // 4 threa
 auto sky = model.MakeSky(0.002f, air.ToSun, air.SunLight, air.ToMoon, air.MoonLight);
 glm::vec3 up = sky.Radiance({0.0f, 1.0f, 0.0f});                      // light from straight up
 ```
+
+### A clear day in three lines
+
+`se::ClearDay` is a sun and a haze; the engine makes the air and the light that go with them.
+
+```cpp
+#include "engine/renderer/SkyLight.h"
+
+se::ClearDay day;
+day.ToSun = {0.4f, 1.0f, 0.3f};
+renderer.SetAtmosphere(se::ClearDayAir(day));                         // the sky that is drawn
+renderer.SetEnvironmentLighting(se::MakeSkyIbl(day));                 // what it lights
+```
+
+Add the sun as a `DirectionalLightComponent` with `day.SunLight`. For a sky of your own, `MakeSkyPanorama` gives the panorama and `SkyIrradiance` the nine irradiance numbers of any panorama. While the day moves, feed panoramas to `IBLRefresher` in place of calling `MakeSkyIbl` again.
 
 ## Clouds
 
@@ -72,4 +96,4 @@ Lamps scatter in the air by `PointLightData::Volumetric` (1 = full, 0 = none).
 
 `se::OceanSurface::Create(waves)` builds a camera-following water grid from `se::OceanWaves` (physics module, so floating bodies feel the same waves). `SetUnderwater(...)` draws the view below the surface.
 
-Headers: `engine/renderer/AtmospherePass.h`, `AtmosphereModel.h`, `CloudPass.h`, `OceanSurface.h`.
+Headers: `engine/renderer/AtmospherePass.h`, `AtmosphereModel.h`, `SkyLight.h`, `CloudPass.h`, `OceanSurface.h`.

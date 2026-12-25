@@ -1,7 +1,7 @@
 After the scene is lit, a chain of full-screen passes runs on the HDR picture:
 
 ```
-Atmosphere > Volumetric > Cloud > Underwater > DepthOfField > MotionBlur > Bloom > ColorGrading > Tonemapping > FXAA
+Atmosphere > Volumetric > Cloud > Underwater > DepthOfField > MotionBlur > Bloom > ColorGrading > Tonemapping > FXAA > ScreenBlur
 ```
 
 Passes before Tonemapping see HDR light. FXAA and anything after it see the final LDR picture.
@@ -24,6 +24,16 @@ r_postprocess 0      // whole chain off
 ```
 
 Atmosphere, volumetric and clouds: see [Sky and air](Sky).
+
+## Blur the picture under a menu
+
+```cpp
+auto* blur = renderer.GetPostProcessPipeline()->GetPass<ScreenBlurPass>();
+blur->SetSigma(1.0f / 120.0f);   // deviation as a fraction of the width: 16 px at 1920
+blur->SetEnabled(menuOpen);      // off by default, and free while off
+```
+
+It works at a quarter of the size (down, a Gaussian each way, up). UI drawn after the scene stays sharp.
 
 ## Write your own pass
 
@@ -102,8 +112,8 @@ grey->amount = 0.5f;
 grey->SetEnabled(false);   // toggle any time
 ```
 
-`AddPass` appends after FXAA, so the pass works on the LDR picture. Get it later with `GetPass<GreyPass>()`.
+`AddPass` appends after ScreenBlur, so the pass works on the LDR picture. Get it later with `GetPass<GreyPass>()`.
 
-The pipeline sets the viewport. Do not change it in `Execute`. GL calls also work on the Vulkan backend: it translates them (see [Backends](Backends)).
+The pipeline sets the viewport. A pass that draws at another size in `Execute` puts it back before its last draw. GL calls also work on the Vulkan backend: it translates them (see [Backends](Backends)).
 
 Headers: `engine/renderer/PostProcessPass.h`, `engine/renderer/PostProcessPipeline.h`.
